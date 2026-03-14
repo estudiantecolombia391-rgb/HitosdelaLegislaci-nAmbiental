@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Línea de Tiempo Ambiental — Colombia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-deep:   #1a4d2e;
+      --green-mid:    #2d7a4f;
+      --green-leaf:   #4caf50;
+      --green-light:  #81c784;
+      --green-mist:   #c8e6c9;
+      --green-pale:   #f1f8f2;
+      --accent:       #a5d6a7;
+      --gold:         #8d9b6a;
+      --text-dark:    #1b2e1e;
+      --text-mid:     #3d5c44;
+      --white:        #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      text-align: center;
+      padding: 60px 40px 40px;
+      background: var(--white);
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-leaf));
+      margin: 24px auto 0;
+      border-radius: 2px;
+    }
+
+    .subtitle-tag {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 16px;
+      background: var(--green-pale);
+      padding: 6px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--green-mist);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800;
+      color: var(--green-deep);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--green-mid);
+    }
+
+    .header-desc {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-mid);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── SCROLL WRAPPER ─────────────────────────────────── */
+    .timeline-scroll {
+      overflow-x: auto;
+      padding: 20px 60px 60px;
+      cursor: grab;
+      user-select: none;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--green-light) var(--green-pale);
+    }
+
+    .timeline-scroll::-webkit-scrollbar { height: 5px; }
+    .timeline-scroll::-webkit-scrollbar-track { background: var(--green-pale); border-radius: 10px; }
+    .timeline-scroll::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 10px; }
+
+    .timeline-scroll:active { cursor: grabbing; }
+
+    /* ── TRACK ──────────────────────────────────────────── */
+    .timeline-track {
+      display: flex;
+      align-items: flex-start;
+      min-width: max-content;
+      padding-top: 60px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    /* horizontal line */
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: 109px; /* center of dots */
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--green-mist) 5%,
+        var(--green-leaf) 20%,
+        var(--green-mid) 50%,
+        var(--green-leaf) 80%,
+        var(--green-mist) 95%,
+        transparent 100%);
+      z-index: 0;
+    }
+
+    /* ── ITEM ───────────────────────────────────────────── */
+    .item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 200px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .item:nth-child(1)  { animation-delay: 0.05s; }
+    .item:nth-child(2)  { animation-delay: 0.12s; }
+    .item:nth-child(3)  { animation-delay: 0.19s; }
+    .item:nth-child(4)  { animation-delay: 0.26s; }
+    .item:nth-child(5)  { animation-delay: 0.33s; }
+    .item:nth-child(6)  { animation-delay: 0.40s; }
+    .item:nth-child(7)  { animation-delay: 0.47s; }
+    .item:nth-child(8)  { animation-delay: 0.54s; }
+    .item:nth-child(9)  { animation-delay: 0.61s; }
+    .item:nth-child(10) { animation-delay: 0.68s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* card above line */
+    .card {
+      width: 178px;
+      background: var(--white);
+      border: 1.5px solid var(--green-mist);
+      border-radius: 14px;
+      padding: 18px 16px 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(45,122,79,0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      margin-bottom: 0;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(45,122,79,0.16);
+      border-color: var(--green-leaf);
+    }
+
+    /* triangle connector */
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 10px solid var(--green-mist);
+      transition: border-top-color 0.25s ease;
+    }
+
+    .card:hover::after {
+      border-top-color: var(--green-leaf);
+    }
+
+    .hito-num {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
+    /* stem */
+    .stem {
+      width: 2px;
+      height: 22px;
+      background: var(--green-mist);
+      transition: background 0.25s ease;
+    }
+
+    .item:hover .stem {
+      background: var(--green-leaf);
+    }
+
+    /* dot */
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--green-mid);
+      box-shadow: 0 0 0 4px var(--green-pale);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .item:hover .dot {
+      transform: scale(1.4);
+      border-color: var(--green-deep);
+      box-shadow: 0 0 0 6px var(--green-mist);
+    }
+
+    /* featured dot (hito 4 y 5) */
+    .item.featured .dot {
+      background: var(--green-mid);
+      border-color: var(--green-deep);
+      box-shadow: 0 0 0 5px var(--green-mist);
+    }
+
+    .item.featured .card {
+      border-color: var(--green-mid);
+      background: var(--green-pale);
+    }
+
+    .item.featured .card-title {
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    /* year badge (below dot) */
+    .year-stem {
+      width: 2px;
+      height: 22px;
+      background: var(--green-mist);
+      transition: background 0.25s ease;
+    }
+
+    .item:hover .year-stem {
+      background: var(--green-leaf);
+    }
+
+    .year-badge {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green-deep);
+      letter-spacing: -0.5px;
+      transition: color 0.25s ease;
+    }
+
+    .item.featured .year-badge {
+      color: var(--green-mid);
+    }
+
+    .item:hover .year-badge {
+      color: var(--green-leaf);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 30px 40px 50px;
+      font-size: 12px;
+      color: #aaa;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: var(--green-mid);
+      font-weight: 500;
+    }
+
+    /* ── SCROLL HINT ────────────────────────────────────── */
+    .scroll-hint {
+      text-align: center;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--green-light);
+      letter-spacing: 1px;
+      font-weight: 400;
+      animation: pulse 2.5s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
+    }
+
+    .scroll-hint svg {
+      vertical-align: middle;
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="subtitle-tag">Derecho Ambiental — Unidad 2</div>
+    <h1>Hitos de la Legislación <span>Ambiental</span><br>en Colombia</h1>
+    <p class="header-desc">Orden cronológico · 1954 – 2017</p>
+  </header>
+
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    Desliza horizontalmente
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+
+  <div class="timeline-scroll" id="scroll">
+    <div class="timeline-track">
+
+      <!-- 1 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 01</div>
+          <div class="card-title">Creación de la CVC — Primera CAR de Latinoamérica</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1954</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 02</div>
+          <div class="card-title">Creación del INDERENA — Primera autoridad ambiental nacional</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1968</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 03</div>
+          <div class="card-title">Ley 23 de 1973 — Facultades para expedir el Código Ambiental</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1973</div>
+      </div>
+
+      <!-- 4 FEATURED -->
+      <div class="item featured">
+        <div class="card">
+          <div class="hito-num">Hito 04 ★</div>
+          <div class="card-title">Decreto-Ley 2811 — Código Nacional de Recursos Naturales Renovables</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1974</div>
+      </div>
+
+      <!-- 5 FEATURED -->
+      <div class="item featured">
+        <div class="card">
+          <div class="hito-num">Hito 05 ★</div>
+          <div class="card-title">Constitución Política — La "Constitución Ecológica"</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1991</div>
+      </div>
+
+      <!-- 6 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 06</div>
+          <div class="card-title">Ley 99 de 1993 — Ministerio del Medio Ambiente y el SINA</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1993</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 07</div>
+          <div class="card-title">Ley 388 de 1997 — Ordenamiento Territorial y POT</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">1997</div>
+      </div>
+
+      <!-- 8 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 08</div>
+          <div class="card-title">Decreto 216 de 2003 — Creación del MAVDT</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">2003</div>
+      </div>
+
+      <!-- 9 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 09</div>
+          <div class="card-title">Ley 1333 de 2009 — Procedimiento Sancionatorio Ambiental</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">2009</div>
+      </div>
+
+      <!-- 10 -->
+      <div class="item">
+        <div class="card">
+          <div class="hito-num">Hito 10</div>
+          <div class="card-title">Ley 1844 de 2017 — Ratificación del Acuerdo de París</div>
+        </div>
+        <div class="stem"></div>
+        <div class="dot"></div>
+        <div class="year-stem"></div>
+        <div class="year-badge">2017</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Unidad 2 · Derecho Ambiental en Colombia &nbsp;|&nbsp; <span>Evidencia de Aprendizaje — Línea de Tiempo</span>
+  </footer>
+
+  <script>
+    // drag-to-scroll
+    const el = document.getElementById('scroll');
+    let isDown = false, startX, scrollLeft;
+
+    el.addEventListener('mousedown', e => {
+      isDown = true;
+      startX = e.pageX - el.offsetLeft;
+      scrollLeft = el.scrollLeft;
+    });
+    el.addEventListener('mouseleave', () => isDown = false);
+    el.addEventListener('mouseup',    () => isDown = false);
+    el.addEventListener('mousemove', e => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - el.offsetLeft;
+      el.scrollLeft = scrollLeft - (x - startX) * 1.4;
+    });
+  </script>
+
+</body>
+</html>
